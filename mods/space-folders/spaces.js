@@ -114,6 +114,8 @@ export const DEFAULT_COLOR = PALETTE[0][0];
 // too pale under a letter, so color names map to one strong color per hue, light and dark alike.
 const STRONG = { ansi6: "#1b8a7e", ansi3: "#c8653a", ansi4: "#3f74d9", ansi5: "#7461e0", ansi2: "#2f8f55", ansi1: "#c24f84" };
 const lettersOn = () => layoutOptions().space_marks === "letter";
+// The name of a space that isn't in front: muted as in Herdr's sidebar, or as bright as the one in front.
+const restInk = t => layoutOptions().space_names === "bright" ? t.foreground : t.muted;
 // The color a space shows: the swatches in its menu use the same one.
 export const markFill = (t, color) => lettersOn() && STRONG[color ?? DEFAULT_COLOR] || colorFill(t, color);
 const luminance = hex => {
@@ -991,7 +993,7 @@ export class SpaceList {
           // Its one agent's name follows right after the space's own, which then keeps its own width
           // (up to SOLO_NAME) instead of SIDE_MIN, and takes the room left; the git tail keeps to its arrows.
           .child(div().when(!solo, n => n.flex_initial().min_w(SIDE_MIN)).when(Boolean(solo), n => n.flex_none().max_w(SOLO_NAME))
-            .truncate().text_color(on ? t.foreground : stale ? staleInk(t) : t.muted).child(emoji && !tree ? w.name.slice(emoji.length).trimStart() : w.name))
+            .truncate().text_color(on ? t.foreground : stale ? staleInk(t) : restInk(t)).child(emoji && !tree ? w.name.slice(emoji.length).trimStart() : w.name))
           .when(Boolean(solo), el => el.child(div().flex_1().min_w(0).ml(-4).truncate().text_color(stale ? staleInk(t) : t.dim).child(`· ${solo}`)))
           .child(g ? this.gitTail(g, tree, w.name, t).when(Boolean(solo), tail => tail.flex_grow(0)) : div().when(!solo, s => s.flex_1()))
           // Its agents' tabs fold under a chevron; a single agent's status sits on the row, where a
