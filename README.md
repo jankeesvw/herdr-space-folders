@@ -18,6 +18,7 @@ Folders for the sidebar of the [Herdr](https://herdr.dev) desktop app. Drag spac
 - **Keys that follow the list.** Option up and down (and Herdr's other next/previous space keys) go to the space above or below in the list as it shows, folders and all, past folded folders. Close the space you're in and you land on the one above it in the list.
 - **The same everywhere.** Folders are saved in the home of the machine the spaces run on (`~/.config/herdr-space-folders.json`), so every screen that connects to that machine shows the same folders.
 - **Everything Herdr's sidebar already does.** It's Herdr's own sidebar with folders added: worktrees under their repo, ahead/behind, a group per machine, colors, the right-click menus, and the Agents list, with rows as tall as the spaces' and ages that survive a restart of Herdr.
+- **Names as bright as you like.** Herdr mutes the name of every space but the one in front. **Space names** under Settings › Look shows them all in the foreground color instead; a layout of your own gets that choice by copying the `space_names` option from `main-folders.json`.
 
 ![Editing a folder](edit.png)
 
